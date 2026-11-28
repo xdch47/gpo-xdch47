@@ -1,0 +1,21 @@
+diff --git a/ebpf_prog/Makefile b/ebpf_prog/Makefile
+index 558508fe..f90b2140 100644
+--- a/ebpf_prog/Makefile
++++ b/ebpf_prog/Makefile
+@@ -51,6 +51,7 @@ CFLAGS = -I. \
+ 	-I$(KERNEL_DIR)/tools/testing/selftests/bpf/ \
+ 	-D__KERNEL__ -D__BPF_TRACING__ -Wno-unused-value -Wno-pointer-sign \
+ 	-D__TARGET_ARCH_$(ARCH) -Wno-compare-distinct-pointer-types \
++	-DCC_USING_FENTRY \
+ 	$(EXTRA_FLAGS) \
+ 	-Wunused \
+ 	-Wno-unused-value \
+@@ -67,7 +68,7 @@ all: $(BIN)
+ 	$(CC) $(CFLAGS) -c $<
+ 
+ %.o: %.bc
+-	$(LLC) -march=bpf -mcpu=generic -filetype=obj -o $@ $<
++	clang --target=bpf -O2 -c -x ir -o $@ $<
+ 
+ clean:
+ 	rm -f $(BIN)
