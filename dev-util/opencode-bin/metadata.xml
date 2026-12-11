@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>xdch47@posteo.de</email>
+    <name>Felix Neumärker</name>
+  </maintainer>
+  <upstream>
+    <remote-id type="github">anomalyco/opencode</remote-id>
+    <bugs-to>https://github.com/anomalyco/opencode/issues</bugs-to>
+    <doc>https://opencode.ai/docs/</doc>
+  </upstream>
+</pkgmetadata>
